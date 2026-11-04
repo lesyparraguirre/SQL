@@ -189,8 +189,66 @@ ON Clientes.ID = Ventas.IDCliente
 GROUP BY Clientes.Apellido, Clientes.Nombre
 ORDER BY COUNT(Ventas.ID) DESC
 
-/* */
+/*9-Nombre y apellido de los clientes que realizaron más de 3 compras, junto con la cantidad total de 
+compras de cada uno, ordenados de mayor a menor cantidad. */
+Select Nombre, Apellido, COUNT(Ventas.ID) AS CantidadCompras from Clientes
+INNER JOIN Ventas
+ON Clientes.ID = Ventas.IDCliente
+GROUP BY Nombre, Apellido, Clientes.ID
+HAVING COUNT(Ventas.ID) > 3
+ORDER BY CantidadCompras DESC
 
-/* */
+/*10-Nombre y apellido de cada cliente, junto con el importe total gastado en compras, incluyendo 
+únicamente a los clientes que gastaron más de $20.000 en total, ordenados de mayor a menor importe gastado. */
+Select Clientes.Nombre, Clientes.Apellido, SUM(Ventas.Importe) AS ImporteTotal from Clientes
+INNER JOIN Ventas
+ON Clientes.ID = Ventas.IDCliente
+GROUP BY Clientes.Nombre, Clientes.Apellido, Clientes.ID
+HAVING SUM(Ventas.Importe) > 20000
+ORDER BY ImporteTotal DESC
 
+/*11-Título de cada libro y cantidad total de veces que fue vendido, incluyendo también los libros 
+que nunca se vendieron, ordenados de mayor a menor cantidad de ventas. */
+Select Libros.Titulo, COUNT(Ventas.IDLibro) as CantidadVendida from Libros
+LEFT JOIN Ventas
+ON Libros.ID = Ventas.IDLibro
+GROUP BY Libros.Titulo, Libros.ID
+ORDER BY CantidadVendida DESC
+
+/*12-Nombre y apellido de los autores, junto con la cantidad de libros que tiene cada uno en la 
+librería, incluyendo también los autores que no tienen libros registrados, ordenados de mayor a 
+menor cantidad de libros. */
+Select Nombre, Apellido, COUNT(Libros.ID) AS CantidadLibros from Autores
+LEFT JOIN Libros
+ON Autores.ID = Libros.IDAutor
+GROUP BY Autores.Nombre, Autores.Apellido, Autores.ID
+ORDER BY CantidadLibros DESC
+
+/*13-Nombre y apellido de cada cliente, junto con la fecha de su última compra, incluyendo 
+únicamente a quienes realizaron al menos una compra, ordenados desde la compra más reciente 
+hasta la más antigua. */
+Select Clientes.Nombre, Clientes.Apellido, MAX(Ventas.Fecha) AS UltimaCompra from Clientes
+INNER JOIN Ventas
+ON Clientes.ID = Ventas.IDCliente
+GROUP BY Clientes.Nombre, Clientes.Apellido, Clientes.ID
+ORDER BY UltimaCompra DESC
+
+/*14-Título de cada libro, nombre y apellido de su autor e importe total recaudado por sus 
+ventas, incluyendo también los libros que nunca se vendieron, ordenados de mayor a menor recaudación. */
+Select Libros.Titulo, Autores.Nombre, Autores.Apellido, ISNULL(SUM(Ventas.Importe),0) AS ImporteTotal from Libros
+LEFT JOIN Autores
+ON Libros.IDAutor = Autores.ID
+LEFT JOIN Ventas
+ON Libros.ID = Ventas.IDLibro
+GROUP BY Libros.Titulo, Autores.Nombre, Autores.Apellido, Libros.ID
+ORDER BY ImporteTotal DESC
+
+/*15-Nombre y apellido de los clientes que realizaron compras por un importe superior al promedio de 
+todas las ventas, mostrando el importe y la fecha de cada compra que cumple esa condición, ordenadas de 
+mayor a menor importe. */
+/* */
+/* */
+/* */
+/* */
+/* */
 /* */
