@@ -246,8 +246,28 @@ ORDER BY ImporteTotal DESC
 /*15-Nombre y apellido de los clientes que realizaron compras por un importe superior al promedio de 
 todas las ventas, mostrando el importe y la fecha de cada compra que cumple esa condición, ordenadas de 
 mayor a menor importe. */
-/* */
-/* */
+Select Nombre, apellido, importe, Fecha from Clientes
+INNER JOIN Ventas
+ON Clientes.ID = Ventas.IDCliente
+WHERE Importe > (Select AVG(Importe) from Ventas)
+ORDER BY Importe DESC
+
+/*16-Nombre, apellido y mail de los clientes que nunca realizaron una compra, utilizando 
+una subconsulta y sin utilizar JOIN, ordenados alfabéticamente por apellido. */
+Select Nombre, Apellido, mail from Clientes
+WHERE Clientes.ID not in (Select Ventas.IDCliente from Ventas)
+ORDER BY Apellido ASC
+
+/*17-Título de los libros cuyo puntaje promedio sea superior al puntaje promedio general 
+de todas las ventas, mostrando también el puntaje promedio de cada libro, ordenados de 
+mayor a menor puntaje. */
+Select Libros.Titulo,AVG(Ventas.Puntaje) as Promedio from Libros
+INNER JOIN Ventas
+ON Libros.ID = Ventas.IDLibro
+GROUP BY Libros.ID,Libros.Titulo
+HAVING AVG(Ventas.Puntaje) > (Select AVG(Puntaje) FROM Ventas)
+ORDER BY Promedio DESC
+
 /* */
 /* */
 /* */
